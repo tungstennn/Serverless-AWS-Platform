@@ -39,3 +39,7 @@ venv/
 
 # Lambda build artifacts
 *.zip
+
+*.tfplan
+tfplan
+backend.hcl
