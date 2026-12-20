@@ -20,14 +20,14 @@ flowchart LR
 
 ## Key Features
 
-- Modular and reusable Terraform infrastructure.
-- IAM-authenticated HTTP API using AWS Signature Version 4.
-- Asynchronous event processing with EventBridge and SQS.
-- Dead-letter queue for handling failed messages.
-- Least-privilege IAM policies.
-- CloudWatch alarms for errors, throttling and failed messages.
-- Remote Terraform state with encryption and state locking.
-- Automated Lambda packaging using Terraform.
+- Modular and reusable Terraform infrastructure
+- IAM-authenticated HTTP API using AWS Signature Version 4
+- Asynchronous event processing with EventBridge and SQS
+- Dead-letter queue for handling failed messages
+- Least-privilege IAM policies
+- CloudWatch alarms for errors, throttling and failed messages
+- Remote Terraform state with encryption and state locking
+- Automated Lambda packaging using Terraform
 
 ## Project Structure
 
