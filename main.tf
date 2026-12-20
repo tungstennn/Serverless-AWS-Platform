@@ -31,8 +31,8 @@ module "ingestion" {
 
   dynamodb_table_name = var.dynamodb_table_name
   resource_prefix     = var.resource_prefix
-  event_bus_arn  = module.event_processing.event_bus_arn
-  event_bus_name = module.event_processing.event_bus_name
+  event_bus_arn       = module.event_processing.event_bus_arn
+  event_bus_name      = module.event_processing.event_bus_name
 
   lambda_timeout_seconds = var.lambda_timeout_seconds
   lambda_memory_mb       = var.lambda_memory_mb

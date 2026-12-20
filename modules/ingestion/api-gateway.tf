@@ -17,6 +17,7 @@ resource "aws_apigatewayv2_route" "create_item" {
   api_id    = aws_apigatewayv2_api.items.id
   route_key = "POST /items"
   target    = "integrations/${aws_apigatewayv2_integration.create_item.id}"
+  authorization_type = "AWS_IAM"
 }
 
 resource "aws_apigatewayv2_stage" "default" {
