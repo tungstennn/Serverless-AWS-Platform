@@ -6,17 +6,7 @@ The project demonstrates modular Infrastructure as Code (IaC), asynchronous even
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A[Client] --> B[API Gateway]
-    B --> C[Ingestion Lambda]
-    C --> D[DynamoDB]
-    C --> E[EventBridge]
-    E --> F[SQS]
-    F --> G[Processing Lambda]
-    G --> H[S3]
-    F -. Failed messages .-> I[Dead Letter Queue]
-```
+![AWS Serverless Architecture](docs/architecture.png)
 
 ## Key Features
 
