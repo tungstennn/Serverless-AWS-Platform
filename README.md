@@ -6,7 +6,7 @@ The project demonstrates modular Infrastructure as Code (IaC), asynchronous even
 
 ## Architecture
 
-![AWS Serverless Architecture](images/Serverless AWS event processing pipeline.png)
+![AWS Serverless Architecture](images/architecture_diagram.png)
 
 ## Key Features
 
