@@ -42,7 +42,6 @@ module "ingestion" {
 module "event_processing" {
   source = "./modules/event-processing"
 
-  # Amendment: pass configuration only; event-processing owns its bus and queues.
   resource_prefix        = var.resource_prefix
   lambda_timeout_seconds = var.lambda_timeout_seconds
   lambda_memory_mb       = var.lambda_memory_mb
