@@ -1,5 +1,6 @@
 resource "aws_s3_bucket" "processed_events" {
   bucket = "${var.resource_prefix}-events"
+  force_destroy = true
 }
 
 resource "aws_s3_bucket_public_access_block" "processed_events" {
