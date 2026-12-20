@@ -31,7 +31,6 @@ module "ingestion" {
 
   dynamodb_table_name = var.dynamodb_table_name
   resource_prefix     = var.resource_prefix
-  # Amendment: ingestion consumes the bus exported by event-processing.
   event_bus_arn  = module.event_processing.event_bus_arn
   event_bus_name = module.event_processing.event_bus_name
 
