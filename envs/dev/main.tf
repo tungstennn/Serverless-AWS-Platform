@@ -14,20 +14,47 @@ terraform {
   }
 }
 
+locals {
+  floci_endpoint = "http://localhost:4566"
+}
+
 provider "aws" {
-  region = var.aws_region
+  region     = var.aws_region
+  access_key = "test"
+  secret_key = "test"
+
+  skip_credentials_validation = true
+  skip_metadata_api_check     = true
+
+  allowed_account_ids = ["000000000000"]
+
+  s3_use_path_style = true
+
+  endpoints {
+    apigatewayv2 = local.floci_endpoint
+    lambda       = local.floci_endpoint
+    dynamodb     = local.floci_endpoint
+    events       = local.floci_endpoint
+    sqs          = local.floci_endpoint
+    s3           = local.floci_endpoint
+    iam          = local.floci_endpoint
+    cloudwatch   = local.floci_endpoint
+    logs         = local.floci_endpoint
+    sts          = local.floci_endpoint
+    s3control    = local.floci_endpoint
+  }
 
   default_tags {
     tags = {
-      Project     = "prod"
-      Environment = "production"
+      Project     = "dev"
+      Environment = "development"
       ManagedBy   = "Terraform"
     }
   }
 }
 
 module "ingestion" {
-  source = "./modules/ingestion"
+  source = "../../modules/ingestion"
 
   dynamodb_table_name = var.dynamodb_table_name
   resource_prefix     = var.resource_prefix
@@ -39,7 +66,7 @@ module "ingestion" {
 }
 
 module "event_processing" {
-  source = "./modules/event-processing"
+  source = "../../modules/event-processing"
 
   resource_prefix        = var.resource_prefix
   lambda_timeout_seconds = var.lambda_timeout_seconds
@@ -51,7 +78,7 @@ module "event_processing" {
 
 
 module "monitoring" {
-  source = "./modules/monitoring"
+  source = "../../modules/monitoring"
 
   resource_prefix                 = var.resource_prefix
   ingestion_lambda_function_name  = module.ingestion.function_name
