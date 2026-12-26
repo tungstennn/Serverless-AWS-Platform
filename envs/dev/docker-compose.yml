@@ -1,0 +1,17 @@
+services:
+  floci:
+    image: floci/floci@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687
+    ports:
+      - "127.0.0.1:4566:4566"
+    environment:
+      FLOCI_DOCKER_NETWORK: ${COMPOSE_PROJECT_NAME}_default
+      FLOCI_HOSTNAME: floci
+      FLOCI_BASE_URL: http://localhost:4566
+      FLOCI_SERVICES_UI_ENABLED: "false"
+      FLOCI_STORAGE_MODE: hybrid
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - floci-data:/app/data
+
+volumes:
+  floci-data:
