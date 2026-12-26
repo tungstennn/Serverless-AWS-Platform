@@ -13,5 +13,14 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - floci-data:/app/data
 
+  floci-ui:
+    image: floci/floci-ui:0.12.0
+    depends_on: [floci]
+    ports:
+      - "127.0.0.1:4500:4500"
+    environment:
+      FLOCI_ENDPOINT: http://floci:4566
+      AWS_REGION: eu-west-2
+
 volumes:
   floci-data:
