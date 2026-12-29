@@ -31,3 +31,11 @@ jobs:
 
       - name: Validate dev configuration
         run: terraform validate
+
+  lambda-tests:
+    name: Lambda unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test Lambda handlers
+        run: python3 -m unittest discover -s tests -v
