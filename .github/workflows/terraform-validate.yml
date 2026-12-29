@@ -1,0 +1,33 @@
+name: Terraform validation
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate dev
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: envs/dev
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.15.8"
+
+      - name: Check dev formatting
+        run: terraform fmt -check -diff
+
+      - name: Initialize providers and modules
+        run: terraform init -backend=false -input=false -lockfile=readonly
+
+      - name: Validate dev configuration
+        run: terraform validate
