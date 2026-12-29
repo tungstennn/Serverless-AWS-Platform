@@ -13,7 +13,7 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 # Load a Lambda using fake AWS services and environment variables
 def load_handler(name, aws, environment):
     with patch.dict(sys.modules, {"boto3": aws}):
-        with patch.dict( , environment):
+        with patch.dict(os.environ, environment):
             module = runpy.run_path(str(SRC / f"{name}.py"))
 
     return module["lambda_handler"]
