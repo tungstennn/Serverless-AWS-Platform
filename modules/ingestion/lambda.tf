@@ -1,8 +1,8 @@
 
 data "archive_file" "create_item" {
   type        = "zip"
-  source_file = "${path.root}/src/create_item.py"
-  output_path = "${path.root}/create_item.zip"
+  source_file = "${path.module}/../../src/create_item.py"
+  output_path = "${path.module}/../../src/create_item.zip"
 }
 
 

@@ -1,7 +1,7 @@
 data "archive_file" "process_item" {
   type        = "zip"
-  source_file = "${path.root}/src/process_item.py"
-  output_path = "${path.root}/process_item.zip"
+  source_file = "${path.module}/../../src/process_item.py"
+  output_path = "${path.module}/../../src/process_item.zip"
 }
 
 resource "aws_lambda_function" "process_item" {
