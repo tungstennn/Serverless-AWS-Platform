@@ -100,7 +100,7 @@ Note: Destroying the infrastructure also deletes the processed event data in S3.
 
 ## Roadmap
 
-- [x] LocalStack development environment
+- [x] Floci development environment
 - [x] Multi-environment Terraform configuration
 - [x] GitHub Actions CI/CD for automated testing
 - [ ] AWS OIDC
