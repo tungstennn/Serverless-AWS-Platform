@@ -22,6 +22,11 @@ The project demonstrates modular Infrastructure as Code (IaC), asynchronous even
 ## Project Structure
 
 ```text
+├── .github/
+│   └── workflows/
+├── envs/
+│   ├── dev/
+│   └── prod/
 ├── modules/
 │   ├── ingestion/
 │   ├── event-processing/
@@ -29,11 +34,9 @@ The project demonstrates modular Infrastructure as Code (IaC), asynchronous even
 ├── src/
 │   ├── create_item.py
 │   └── process_item.py
-├── main.tf
-├── backend.tf
-├── variables.tf
-├── outputs.tf
-└── moved.tf
+├── tests/
+│   └── test_lambdas.py
+└── .gitignore
 ```
 
 
