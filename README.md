@@ -36,6 +36,27 @@ The project demonstrates modular Infrastructure as Code (IaC), asynchronous even
 └── moved.tf
 ```
 
+
+## Environments
+
+Dev: Local development using Floci and Docker.
+
+Prod: AWS infrastructure with encrypted remote Terraform state and state locking.
+
+## CI/CD
+
+GitHub Actions runs the following checks on pull requests to main:
+
+Terraform formatting and validation
+
+Lambda unit tests using Python's unittest
+
+Tests can also be run locally:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
 ## Deployment
 
 ### Prerequisites
@@ -79,7 +100,8 @@ Note: Destroying the infrastructure also deletes the processed event data in S3.
 
 ## Roadmap
 
-- [ ] LocalStack development environment
-- [ ] Multi-environment Terraform configuration
-- [ ] GitHub Actions CI/CD with AWS OIDC
-- [ ] Automated testing
+- [x] LocalStack development environment
+- [x] Multi-environment Terraform configuration
+- [x] GitHub Actions CI/CD for automated testing
+- [ ] AWS OIDC
+- [ ] End-to-end integration testing
