@@ -47,9 +47,9 @@ Prod: AWS infrastructure with encrypted remote Terraform state and state locking
 
 GitHub Actions runs the following checks on pull requests to main:
 
-Terraform formatting and validation
+- Terraform formatting and validation
 
-Lambda unit tests using Python's unittest
+- Lambda unit tests using Python's unittest
 
 Tests can also be run locally:
 
